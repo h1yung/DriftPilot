@@ -1,0 +1,51 @@
+Metadata-Version: 2.4
+Name: tradingbot
+Version: 0.1.0
+Summary: Adaptive Quant Trading System with Concept Drift Detection
+Author: Daniel Park
+Requires-Python: >=3.10
+Description-Content-Type: text/markdown
+
+# Adaptive Quant Trading System with Concept Drift Detection
+
+An automated quantitative trading system that detects market regime shifts and adapts predictive models in response to concept drift, with rigorous statistical evaluation and risk controls.
+
+## Architecture
+
+Market Data → Feature Engineering → Prediction Model
+            ↘ Drift Detection ↗
+Prediction → Strategy Logic → Risk Manager → Execution Simulator
+
+## Key Modules
+- Data: loaders and synthetic generators
+- Features: interpretable signals (returns, volatility, momentum)
+- Models: clean predictors (LogisticRegression, etc.)
+- Drift: statistical and online detectors (Page-Hinkley)
+- Strategy: adaptive logic and retraining triggers
+- Risk: drawdown limits, vol-adjusted sizing
+- Backtester: event-driven simulation with costs
+- Metrics: Sharpe, Sortino, MDD, hit rate
+
+## Quickstart
+
+1) Install deps
+
+```bash
+python -m pip install -r requirements.txt
+```
+
+2) Run synthetic demo
+
+```bash
+python examples/quickstart.py
+```
+
+## Philosophy
+- Emphasize robustness, adaptivity, and evaluation
+- Avoid “day trading bot” framing; this is a research system
+- Document feature rationale and failure modes
+
+## Next Steps
+- Add real data adapters (yfinance/Alpaca/Binance)
+- Expand drift detectors (CUSUM, PSI, KS)
+- Walk-forward evaluation and bootstrapped Sharpe
